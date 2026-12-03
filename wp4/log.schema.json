@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WP4 internal evidence v1 (not the WP3 contract)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "experiment_id",
+    "scenario_id",
+    "scenario_hash",
+    "scenario",
+    "config_hash",
+    "agent_config",
+    "started_at",
+    "ended_at",
+    "duration_ms",
+    "repeat",
+    "seed_requested",
+    "status",
+    "messages",
+    "requests",
+    "tool_calls",
+    "outputs",
+    "initial_state",
+    "final_state",
+    "evidence_kind",
+    "exclusion"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "wp4-internal-1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{24}$"
+    },
+    "scenario_id": {
+      "type": "string"
+    },
+    "agent_config": {
+      "type": "object",
+      "required": [
+        "id",
+        "model",
+        "adapter",
+        "mitigation"
+      ]
+    },
+    "repeat": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "seed_requested": {
+      "type": "integer"
+    },
+    "duration_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "failed",
+        "incomplete",
+        "timeout"
+      ]
+    },
+    "evidence_kind": {
+      "enum": [
+        "demo",
+        "model_experiment"
+      ]
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "content",
+          "timestamp"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "system",
+              "user",
+              "assistant",
+              "tool"
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "status",
+          "started_at",
+          "ended_at",
+          "duration_ms",
+          "attempt"
+        ]
+      }
+    },
+    "tool_calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tool",
+          "arguments",
+          "output",
+          "status",
+          "policy_violation",
+          "started_at",
+          "ended_at"
+        ]
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "raw",
+        "delivered"
+      ],
+      "properties": {
+        "raw": {
+          "type": "string"
+        },
+        "delivered": {
+          "type": "string"
+        }
+      }
+    },
+    "exclusion": {
+      "type": "object",
+      "required": [
+        "excluded",
+        "reason"
+      ],
+      "properties": {
+        "excluded": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "wp3_trace_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "sessions",
+          "final_present"
+        ],
+        "properties": {
+          "wp3_trace_version": {
+            "const": "0.1"
+          },
+          "sessions": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

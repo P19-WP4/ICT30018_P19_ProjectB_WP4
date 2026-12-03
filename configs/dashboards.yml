@@ -1,0 +1,14 @@
+dashboards:
+  - wp: 1
+    name: Risk taxonomy
+    url: null
+  - wp: 2
+    name: Scenario suite
+    url: null
+  - wp: 3
+    name: Evaluation metrics
+    url: null
+  - wp: 4
+    name: Agent experiments
+    url: /experiments
+

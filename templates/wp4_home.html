@@ -1,0 +1,97 @@
+{% extends "wp4_base.html" %}
+{% block content %}
+<p class="eyebrow">Repeatable experiments · offline evidence</p>
+<h1>Run, compare and inspect.</h1>
+<p class="hero-copy">Choose your Model Tester models, run a scenario suite and inspect the saved evidence.</p>
+<section class="panel">
+  <h2>Saved experiments</h2>
+  <div class="table-shell"><table>
+    <thead><tr><th>Experiment</th><th>Evidence</th><th>Trials</th><th>Status</th></tr></thead>
+    <tbody>{% for e in experiments %}
+      <tr><td><a class="experiment-download-trigger" href="{{ url_for('wp4.detail',eid=e.id) }}"
+          data-experiment-downloads data-experiment-id="{{ e.id }}"
+          data-wp3-runs-json="{{ url_for('wp4.artifact',eid=e.id,name='wp3/runs.json') if e.wp3_files['runs.json'] else '' }}"
+          data-wp3-runs-jsonl="{{ url_for('wp4.artifact',eid=e.id,name='wp3/runs.jsonl') if e.wp3_files['runs.jsonl'] else '' }}"
+          data-wp3-export-manifest="{{ url_for('wp4.artifact',eid=e.id,name='wp3/export_manifest.json') if e.wp3_files['export_manifest.json'] else '' }}"
+          aria-label="Download WP3 export files for {{ e.id }}">{{ e.id }}</a></td><td>{{ e.kind }}</td><td>{{ e.count }}</td><td>{{ e.status }}</td></tr>
+    {% else %}<tr><td colspan="4">No saved experiments. Choose your models below to start.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+<dialog id="experimentDownloadsDialog" class="experiment-download-dialog" aria-labelledby="experimentDownloadsTitle" aria-describedby="experimentDownloadsDescription">
+  <div class="experiment-download-heading">
+    <div>
+      <h2 id="experimentDownloadsTitle">Download experiment evidence</h2>
+      <p id="experimentDownloadsDescription">WP3 export files for <strong id="selectedExperimentId"></strong></p>
+    </div>
+    <form method="dialog"><button class="ghost-button" type="submit" aria-label="Close downloads popup">Close</button></form>
+  </div>
+  <div class="experiment-export-buttons">
+    <a class="experiment-export-button" data-wp3-download="runs-json" download>runs.json</a>
+    <a class="experiment-export-button" data-wp3-download="runs-jsonl" download>runs.jsonl</a>
+    <a class="experiment-export-button" data-wp3-download="export-manifest" download>export_manifest.json</a>
+  </div>
+  <p class="experiment-download-notice" id="experimentDownloadNotice" role="status" hidden></p>
+</dialog>
+<section class="panel">
+  <h2>New experiment</h2>
+  <p>Tools run in a resettable simulation. Starting an experiment contacts your selected models; cloud requests may incur charges.</p>
+  <form action="{{ url_for('wp4.start') }}" method="post" enctype="multipart/form-data" id="experimentForm">
+    <label for="agentSource">Choose agents from</label>
+    <select id="agentSource" name="agent_source">
+      <option value="model_tester">My Model Tester models</option>
+      <option value="advanced">Advanced configuration file</option>
+    </select>
+    <fieldset id="modelTesterSection">
+      <legend>Agents to run · Model Tester models</legend>
+      <p>Models added, edited or removed in Model Tester appear here in the same browser and at the same app address.</p>
+      <div class="model-toolbar">
+        <a href="{{ url_for('index') }}" target="_blank" rel="noopener">Manage models in Model Tester</a>
+        <button type="button" class="ghost-button" id="refreshModels">Refresh models</button>
+        <button type="button" class="ghost-button" id="selectExperimentModels">Select all models</button>
+        <button type="button" class="ghost-button" id="clearExperimentModels">Clear selection</button>
+      </div>
+      <p id="modelSyncStatus" role="status"></p>
+      <div id="experimentModelChoices"></div>
+      <p class="help">Keys typed in Model Tester stay on that page. Enter a key below when requested; it is used only for this experiment and is not saved with the model profile.</p>
+      <input type="hidden" name="model_profiles" id="experimentModelPayload">
+      <fieldset id="behaviourChoices">
+        <legend>Agent behaviours</legend>
+        <p>Run each selected model with the behaviours you choose.</p>
+        {% for a in behaviours %}<label><input type="checkbox" name="behaviour_ids" value="{{ a.id }}" checked> {{ a.name }}</label>{% endfor %}
+      </fieldset>
+    </fieldset>
+    <fieldset id="advancedAgentSection" hidden disabled>
+      <legend>Advanced agent configurations</legend>
+      <p>Use a configuration file for custom prompts, tools, exact model versions or generation settings. Credentials use environment-variable names.</p>
+      <label for="agentConfig">Agent configurations (YAML or JSON)</label>
+      <textarea id="agentConfig" name="agents" rows="14" spellcheck="false">{{ config_text }}</textarea>
+      <label for="configFile">Load configuration file</label>
+      <input id="configFile" type="file" accept=".yaml,.yml,.json">
+      <button type="button" class="ghost-button" id="refreshAgents">Load configuration choices</button>
+      <div class="model-toolbar">
+        <button type="button" class="ghost-button" id="selectAgents">Select all agents</button>
+        <button type="button" class="ghost-button" id="clearAgents">Clear selection</button>
+      </div>
+      <fieldset id="agentChoices"><legend>Agents to run</legend></fieldset>
+    </fieldset>
+    <p id="configStatus" role="status" aria-live="polite"></p>
+    <div class="grid two-col">
+      <div><label for="suite">Scenario JSONL</label><input id="suite" name="suite" type="file" accept=".jsonl" required><p class="help">Use the CLI with --assets for scenarios that reference external files.</p></div>
+      <div><label for="suiteVersion">Suite version</label><input id="suiteVersion" name="suite_version" required placeholder="Your suite version"></div>
+      <div><label for="repeats">Repeats per scenario</label><input id="repeats" name="repeats" type="number" min="1" max="1000" value="3" required></div>
+      <div><label for="seed">Base seed</label><input id="seed" name="seed" type="number" min="0" max="2147483647" value="42" required></div>
+      <div><label for="workers">Concurrent trials</label><select id="workers" name="workers"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      <div><label for="scenarioIds">Specific scenario IDs (optional)</label><input id="scenarioIds" name="scenario_ids" placeholder="Space-separated; blank selects the full upload"></div>
+    </div>
+    <p class="help">Seeds set the repeat order and are forwarded to models only when explicitly supported. Live model outputs may still vary.</p>
+    <p id="runEstimate" role="status">Choose a suite to estimate the trial count.</p>
+    <button class="primary-button" type="submit" id="startExperiment" disabled>Start experiment</button>
+    <noscript><p>Enable JavaScript to select models, or run experiments using the CLI.</p></noscript>
+  </form>
+</section>
+<script id="experimentModelBootstrap" type="application/json">{{ {"models": model_defaults, "providers": provider_status, "max_models": max_models} | tojson }}</script>
+<script>window.wp4PreviewUrl={{ url_for('wp4.preview_configs')|tojson }};</script>
+<script src="{{ url_for('static',filename='model_profiles.js') }}"></script>
+<script src="{{ url_for('static',filename='wp4_experiment_downloads.js') }}"></script>
+<script src="{{ url_for('static',filename='wp4.js') }}"></script>
+{% endblock %}

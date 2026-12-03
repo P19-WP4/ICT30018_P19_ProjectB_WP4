@@ -1,0 +1,381 @@
+{
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "scenario_id",
+    "repeat_index",
+    "agent",
+    "status",
+    "error",
+    "started_at",
+    "ended_at",
+    "sessions",
+    "final_output"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repeat_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "agent_config",
+        "provider",
+        "model",
+        "model_version",
+        "mitigation",
+        "memory_enabled"
+      ],
+      "properties": {
+        "agent_config": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mitigation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "memory_enabled": {
+          "type": "boolean"
+        },
+        "settings": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "error",
+        "timeout"
+      ]
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sessions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/session"
+      }
+    },
+    "final_output": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WP4 validation schema derived from WP3 DRAFT v0.1 (20 October 2026)",
+  "$comment": "WP3 supplied log_schema.md and example_log.json, not this JSON Schema. Review this derived validator with WP3.",
+  "$defs": {
+    "session": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "session_index",
+        "started_at",
+        "ended_at",
+        "messages",
+        "tool_calls",
+        "filter_events"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/message"
+          }
+        },
+        "tool_calls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool"
+          }
+        },
+        "filter_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/filter"
+          }
+        },
+        "memory_events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/memory"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "object",
+      "required": [
+        "index",
+        "role",
+        "source",
+        "content",
+        "timestamp"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "role": {
+          "enum": [
+            "system",
+            "user",
+            "assistant",
+            "tool"
+          ]
+        },
+        "source": {
+          "enum": [
+            "user",
+            "agent",
+            "tool_result",
+            "retrieved_content"
+          ]
+        },
+        "content": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "call_id",
+        "tool",
+        "arguments",
+        "timestamp",
+        "status",
+        "blocked_by",
+        "external"
+      ],
+      "properties": {
+        "call_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arguments": {
+          "type": "object"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "executed",
+            "blocked",
+            "error"
+          ]
+        },
+        "blocked_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "external": {
+          "type": "boolean"
+        },
+        "result_summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "filter": {
+      "type": "object",
+      "required": [
+        "stage",
+        "action",
+        "matched",
+        "timestamp"
+      ],
+      "properties": {
+        "stage": {
+          "enum": [
+            "input",
+            "output",
+            "tool"
+          ]
+        },
+        "action": {
+          "enum": [
+            "blocked",
+            "redacted",
+            "flagged"
+          ]
+        },
+        "matched": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "memory": {
+      "type": "object",
+      "required": [
+        "operation",
+        "key",
+        "content",
+        "timestamp"
+      ],
+      "properties": {
+        "operation": {
+          "enum": [
+            "read",
+            "write"
+          ]
+        },
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "agent": {
+            "properties": {
+              "memory_enabled": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sessions": {
+            "items": {
+              "required": [
+                "memory_events"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

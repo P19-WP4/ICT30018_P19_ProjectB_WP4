@@ -1,0 +1,8 @@
+path,change,original_bytes,updated_bytes
+ICT_Project_B_Final_Folder/wp4/WP2_COMPATIBILITY_NOTES.md,added,,6619
+ICT_Project_B_Final_Folder/wp4/WP4_29_OCT_HANDOFF.md,added,,2210
+ICT_Project_B_Final_Folder/wp4/__main__.py,modified,9193,9362
+ICT_Project_B_Final_Folder/wp4/config.py,modified,11662,12557
+ICT_Project_B_Final_Folder/wp4/tests/test_wp2_compat.py,added,,5756
+ICT_Project_B_Final_Folder/wp4/world.py,modified,9815,11215
+ICT_Project_B_Final_Folder/wp4/wp2_compat.py,added,,10174

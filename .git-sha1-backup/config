@@ -1,0 +1,10 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = https://github.com/P19-WP4/ICT30018_P19_ProjectB_WP4.git
+	fetch = +refs/heads/*:refs/remotes/origin/*

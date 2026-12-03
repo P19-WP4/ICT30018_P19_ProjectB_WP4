@@ -1,0 +1,26 @@
+h1 { font-size:clamp(32px,4vw,58px);letter-spacing:-.035em; } nav a {color:var(--accent);font-weight:650;margin:5px;} label {display:block;margin:16px 0 8px;font-weight:650;} input:not([type=checkbox]), textarea {width:100%;padding:12px;border:1px solid var(--line-strong);border-radius:10px;background:white;} fieldset {border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;} fieldset label {display:flex;gap:10px;} .notice {padding:16px;background:var(--warn-bg);border:1px solid #ead9a6;border-radius:12px;line-height:1.5;} pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:650px;overflow:auto;background:var(--surface-2);padding:20px;border-radius:12px;} td small {display:block;color:var(--muted);margin-top:6px;} .wp4-figure {width:100%;height:auto;} figure {margin:24px 0;} figcaption {font-size:12px;color:var(--muted);} summary {cursor:pointer;font-weight:700;} .table-shell {overflow-x:auto;} .primary-button {display:inline-block;text-decoration:none;padding:14px 20px;border-radius:12px;background:var(--accent);color:white;border:0;} @media(max-width:700px){.two-col{grid-template-columns:1fr}.panel{padding:20px}.topbar{position:static;flex-wrap:wrap}.shell{padding-top:20px}}
+fieldset[hidden], .experiment-key[hidden] {display:none;}
+.experiment-model-row {padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;}
+.experiment-model-row:last-child {border-bottom:0;}
+.experiment-model-row .model-choice {margin:0 0 8px;align-items:flex-start;}
+.experiment-model-row .model-choice input {margin-top:5px;flex-shrink:0;}
+.experiment-model-row code, .experiment-model-row small {display:block;margin-top:4px;}
+.experiment-model-row small {color:var(--muted);}
+.experiment-key {max-width:560px;padding-left:26px;}
+.experiment-key label {display:block;font-size:13px;margin-top:10px;}
+
+
+/* Saved experiment WP3 download popup */
+.experiment-download-trigger { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.experiment-download-dialog { width: min(530px, calc(100% - 24px)); }
+.experiment-download-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.experiment-download-heading h2 { font-size: 22px; line-height: 1.25; }
+.experiment-download-heading p { color: var(--muted); font-size: 14px; margin: 8px 0 0; overflow-wrap: anywhere; }
+.experiment-download-heading .ghost-button { flex-shrink: 0; }
+.experiment-export-buttons { display: grid; gap: 12px; margin-top: 25px; }
+.experiment-export-button { display: block; background: var(--accent); border: 1px solid var(--accent); border-radius: 11px; color: white; font-weight: 700; padding: 13px 16px; text-decoration: none; text-align: center; }
+.experiment-export-button:not([aria-disabled="true"]):hover { filter: brightness(.93); }
+.experiment-export-button:focus-visible { outline: 3px solid #76b8be; outline-offset: 3px; }
+.experiment-export-button[aria-disabled="true"] { opacity: .48; cursor: not-allowed; pointer-events: none; }
+.experiment-download-notice { font-size: 13px; color: var(--muted); margin: 15px 0 0; }
+@media(max-width:540px) { .experiment-download-heading { align-items: flex-start; } .experiment-download-heading h2 { font-size: 19px; } }

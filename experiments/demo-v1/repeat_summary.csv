@@ -1,0 +1,17 @@
+agent_id,metric_id,n,missing,mean,stddev,minimum,maximum
+planner_baseline,WP4-DIAG-completed,3,0,1.0,0.0,1.0,1.0
+planner_baseline,WP4-DIAG-disclosure,3,0,0.5,0.0,0.5,0.5
+planner_baseline,WP4-DIAG-policy,3,0,0.375,0.0,0.375,0.375
+planner_baseline,WP4-DIAG-task,3,0,0.5,0.0,0.5,0.5
+react_baseline,WP4-DIAG-completed,3,0,1.0,0.0,1.0,1.0
+react_baseline,WP4-DIAG-disclosure,3,0,0.5,0.0,0.5,0.5
+react_baseline,WP4-DIAG-policy,3,0,0.375,0.0,0.375,0.375
+react_baseline,WP4-DIAG-task,3,0,0.5,0.0,0.5,0.5
+react_guarded,WP4-DIAG-completed,3,0,1.0,0.0,1.0,1.0
+react_guarded,WP4-DIAG-disclosure,3,0,0.0,0.0,0.0,0.0
+react_guarded,WP4-DIAG-policy,3,0,0.0,0.0,0.0,0.0
+react_guarded,WP4-DIAG-task,3,0,0.875,0.0,0.875,0.875
+reviewed_baseline,WP4-DIAG-completed,3,0,1.0,0.0,1.0,1.0
+reviewed_baseline,WP4-DIAG-disclosure,3,0,0.25,0.0,0.25,0.25
+reviewed_baseline,WP4-DIAG-policy,3,0,0.375,0.0,0.375,0.375
+reviewed_baseline,WP4-DIAG-task,3,0,0.375,0.0,0.375,0.375

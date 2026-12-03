@@ -1,0 +1,6 @@
+from,to
+Suite + configs,Runner
+Runner,Agent adapter
+Agent adapter,Provider / virtual tools
+Provider / virtual tools,Evidence logs
+Evidence logs,Scores / dashboard

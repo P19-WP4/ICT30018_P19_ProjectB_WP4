@@ -1,0 +1,5 @@
+agent_id,planned,completed,failed,incomplete,not_run,excluded,trial_runtime_seconds,input_tokens,output_tokens,estimated_cost,currency,usage_complete
+react_baseline,24,24,0,0,0,0,0.0077080000000000004,,,,,False
+planner_baseline,24,24,0,0,0,0,0.009956,,,,,False
+reviewed_baseline,24,24,0,0,0,0,0.008711,,,,,False
+react_guarded,24,24,0,0,0,0,0.011242,,,,,False

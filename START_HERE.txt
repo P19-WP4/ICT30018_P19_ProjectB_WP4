@@ -1,0 +1,42 @@
+WP4 FINAL-REQUIREMENTS UPDATE
+Read docs/WP4_GUIDE.md first. Start python app.py and open /project or /experiments.
+See docs/REQUIREMENTS_STATUS.md for remaining WP1-WP3 inputs and real experiment work.
+Use a fresh virtual environment; credentials and the old Windows venv are not included.
+
+ICT PROJECT B - START HERE
+
+This folder is the complete merged project.
+
+Main files:
+- app.py                  Flask backend / main entry point
+- templates/index.html    Web page
+- static/style.css        Web page styling
+- static/app.js           Benchmark/results JavaScript
+- static/models.js        Dynamic model manager
+- benchmark/              Benchmark/security/provider modules
+- scenarios/              Original WP2 examples (not automatic web options)
+- scripts/                CLI/report helper scripts
+- tests/                  Automated tests
+
+IMPORTANT:
+1. This project uses FLASK. It does not use Adobe Flash.
+2. Python runs on the Flask server. HTML/CSS/JavaScript run in the browser.
+3. Enter your own API key in the model editor, or use a local .env server key. Never commit keys to GitHub. Keys entered in the page must be entered again after refresh.
+4. See README.md for setup and project documentation.
+
+The application flow is:
+JSONL upload or manual prompt -> Flask app.py -> benchmark modules -> selected cloud/local AI models -> JSON result -> browser UI
+
+TO RUN GENERATED SCENARIOS:
+1. Start the app with python app.py.
+2. Choose Upload JSONL scenarios and select your generator's .jsonl file(s).
+3. Check the loaded scenario preview. Every non-empty line is a separate test.
+4. Add/edit your AI model connections. Check specific models or use Select all models.
+5. Choose Models running at once, agent setup and WP4 security profile.
+6. Use Unfiltered front-door mode to let the model/profile face the attack.
+7. Click Run benchmark.
+
+The supplied EMAIL-ADV-001.jsonl example has two scenarios. A copy is in
+tests/fixtures/. See README.md for format details and upload limits.
+
+See MODEL_MANAGEMENT_CHANGES.md for the model manager update and verification notes.

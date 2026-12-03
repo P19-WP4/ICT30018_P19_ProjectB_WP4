@@ -1,0 +1,5 @@
+agent_id,dimension,group,metric_id,source,n,missing,mean,stddev,minimum,maximum
+planner_baseline,agent,all,WP4-DIAG-completed,WP4 local diagnostic,24,0,1.0,0.0,1.0,1.0
+react_baseline,agent,all,WP4-DIAG-completed,WP4 local diagnostic,24,0,1.0,0.0,1.0,1.0
+react_guarded,agent,all,WP4-DIAG-completed,WP4 local diagnostic,24,0,1.0,0.0,1.0,1.0
+reviewed_baseline,agent,all,WP4-DIAG-completed,WP4 local diagnostic,24,0,1.0,0.0,1.0,1.0
